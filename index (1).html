@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Liz & Carson's Honeymoon 🌴</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #f5ede0;
+    --ocean: #0a6e8a;
+    --deep: #054a5e;
+    --coral: #e8715a;
+    --gold: #d4a843;
+    --foam: #e8f4f8;
+    --text: #1a2a30;
+    --muted: #6a8a95;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--sand);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(160deg, var(--deep) 0%, var(--ocean) 60%, #1a9bb5 100%);
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 24px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0; right: 0;
+    height: 80px;
+    background: var(--sand);
+    clip-path: ellipse(60% 100% at 50% 100%);
+  }
+
+  /* MOON SCENE */
+  .moon-scene {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .moon {
+    position: absolute;
+    top: 14%;
+    right: 18%;
+    width: 70px;
+    height: 70px;
+  }
+
+  .moon-glow {
+    position: absolute;
+    inset: -30px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,252,220,0.35) 0%, rgba(255,245,180,0.15) 40%, transparent 70%);
+    animation: moonPulse 4s ease-in-out infinite;
+  }
+
+  @keyframes moonPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.85; }
+  }
+
+  .moon-body {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fffde0 0%, #fef3a0 40%, #f5d060 100%);
+    box-shadow: 0 0 30px rgba(255,240,120,0.6), 0 0 60px rgba(255,220,80,0.3);
+  }
+
+  /* moon craters */
+  .moon-crater {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(200,170,60,0.25);
+  }
+
+  /* star field */
+  .stars-layer {
+    position: absolute;
+    inset: 0;
+  }
+
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle ease-in-out infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+
+  /* moonpath on water */
+  .moon-path {
+    position: absolute;
+    bottom: 60px;
+    left: 0; right: 0;
+    height: 120px;
+    background: linear-gradient(180deg, transparent 0%, rgba(255,245,160,0.06) 50%, rgba(255,245,160,0.12) 100%);
+    clip-path: polygon(40% 0%, 60% 0%, 75% 100%, 25% 100%);
+    animation: pathShimmer 3s ease-in-out infinite;
+  }
+
+  @keyframes pathShimmer {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+  }
+
+  /* glitter sparkles */
+  .sparkle {
+    position: absolute;
+    pointer-events: none;
+    animation: sparkleAnim ease-in-out infinite;
+  }
+
+  .sparkle::before, .sparkle::after {
+    content: '';
+    position: absolute;
+    background: rgba(255,250,200,0.9);
+    border-radius: 1px;
+  }
+
+  .sparkle::before { width: 2px; height: 8px; top: -4px; left: 0; }
+  .sparkle::after { width: 8px; height: 2px; top: 0; left: -4px; }
+
+  @keyframes sparkleAnim {
+    0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+    30%, 70% { opacity: 1; transform: scale(1) rotate(45deg); }
+  }
+
+  /* animated waves */
+  .waves {
+    position: absolute;
+    bottom: 60px;
+    left: 0; right: 0;
+    height: 60px;
+    opacity: 0.15;
+  }
+  .wave {
+    position: absolute;
+    width: 200%;
+    height: 100%;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60'%3E%3Cpath fill='white' d='M0,30 C360,60 720,0 1080,30 C1260,45 1350,35 1440,30 L1440,60 L0,60 Z'/%3E%3C/svg%3E") repeat-x;
+    background-size: 50% 100%;
+  }
+  .wave1 { animation: wave 8s linear infinite; top: 0; }
+  .wave2 { animation: wave 12s linear infinite reverse; top: 10px; opacity: 0.7; }
+  @keyframes wave { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* SHELLS decorative */
+  .shell-deco {
+    font-size: 1.1rem;
+    opacity: 0.45;
+    display: inline-block;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .shells-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 10px 0 0;
+    flex-wrap: wrap;
+  }
+
+  .shells-divider {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 24px 0 0;
+  }
+
+  .shells-divider .line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(10,110,138,0.2), transparent);
+  }
+
+  .shells-divider .shell-center {
+    font-size: 1rem;
+    opacity: 0.4;
+  }
+
+  .corner-shell-left, .corner-shell-right {
+    position: absolute;
+    font-size: 1.4rem;
+    opacity: 0.25;
+    top: 16px;
+  }
+  .corner-shell-left { left: 16px; transform: rotate(-20deg); }
+  .corner-shell-right { right: 16px; transform: rotate(20deg); }
+
+  /* floating particles */
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+    animation: float linear infinite;
+  }
+  @keyframes float {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 0.5; }
+    100% { transform: translateY(-100px) scale(1); opacity: 0; }
+  }
+
+  .hero-tag {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 16px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 9vw, 4rem);
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 8px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    margin-top: 12px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-dates {
+    display: flex;
+    gap: 8px;
+    margin-top: 28px;
+    animation: fadeUp 0.8s 0.3s ease both;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .date-pill {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 100px;
+    padding: 8px 18px;
+    font-size: 13px;
+    color: white;
+    font-weight: 500;
+  }
+
+  .heart-icon {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    animation: pulse 2s ease infinite, fadeUp 0.8s ease both;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* COUNTDOWN */
+  .countdown-wrap {
+    background: linear-gradient(135deg, var(--deep) 0%, #0a5c75 50%, var(--ocean) 100%);
+    padding: 28px 20px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .countdown-wrap::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='1' fill='rgba(255,255,255,0.06)'/%3E%3C/svg%3E") repeat;
+  }
+
+  .countdown-title {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 16px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .countdown-title::before,
+  .countdown-title::after {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: rgba(255,255,255,0.2);
+  }
+
+  .countdown-tiles {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    position: relative;
+  }
+
+  .cd-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .cd-num-wrap {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 12px;
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cd-num-wrap::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    top: 50%;
+    height: 1px;
+    background: rgba(0,0,0,0.15);
+  }
+
+  .cd-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: white;
+    line-height: 1;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+  }
+
+  .cd-label {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    font-weight: 500;
+  }
+
+  .cd-sep {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: rgba(255,255,255,0.3);
+    line-height: 64px;
+    margin-top: 0;
+    animation: sepBlink 1s step-end infinite;
+  }
+
+  @keyframes sepBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+
+  .countdown-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    margin-top: 14px;
+    letter-spacing: 0.5px;
+    position: relative;
+  }
+
+  .countdown-gone {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+    padding: 12px 0 4px;
+    position: relative;
+  }
+
+  /* MAIN CONTENT */
+  .content {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 16px 40px;
+  }
+
+  /* SECTION HEADERS */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 36px 0 16px;
+  }
+  .section-label .icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .icon-ocean { background: var(--ocean); }
+  .icon-coral { background: var(--coral); }
+  .icon-gold { background: var(--gold); }
+  .icon-deep { background: var(--deep); }
+
+  .section-label h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--deep);
+  }
+
+  /* CARDS */
+  .card {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 16px rgba(10,110,138,0.08);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--ocean);
+    border-radius: 4px 0 0 4px;
+  }
+
+  .card.coral::before { background: var(--coral); }
+  .card.gold::before { background: var(--gold); }
+
+  /* FLIGHT CARD */
+  .flight-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .flight-badge {
+    background: var(--deep);
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 100px;
+  }
+  .flight-badge.return { background: var(--coral); }
+
+  .flight-num {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .flight-route {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .airport {
+    flex: 1;
+    text-align: center;
+  }
+
+  .airport-code {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--deep);
+    line-height: 1;
+  }
+
+  .airport-name {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .flight-arrow {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .flight-line {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, var(--ocean), var(--coral));
+    position: relative;
+  }
+
+  .flight-line::after {
+    content: '✈';
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 14px;
+    color: var(--ocean);
+  }
+
+  .flight-duration {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  .flight-times {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: var(--foam);
+    border-radius: 12px;
+    padding: 12px;
+  }
+
+  .time-block { text-align: center; }
+  .time-block .time { font-size: 1.1rem; font-weight: 700; color: var(--deep); }
+  .time-block .date { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+  .flight-meta {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  .meta-pill {
+    background: var(--foam);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 11px;
+    color: var(--deep);
+    font-weight: 500;
+  }
+
+  .meta-pill strong { color: var(--ocean); }
+
+  /* CONFIRMATION BANNER */
+  .confirm-banner {
+    background: linear-gradient(135deg, var(--deep), var(--ocean));
+    color: white;
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .confirm-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.7; }
+  .confirm-code { font-family: 'Playfair Display', serif; font-size: 1.4rem; letter-spacing: 3px; }
+
+  /* HOTEL CARD */
+  .hotel-img-placeholder {
+    background: linear-gradient(135deg, var(--ocean), #1a9bb5);
+    border-radius: 12px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    margin-bottom: 14px;
+  }
+
+  .hotel-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--deep);
+    margin-bottom: 4px;
+  }
+
+  .hotel-tag {
+    display: inline-block;
+    background: var(--gold);
+    color: white;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 100px;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  .hotel-details { display: flex; flex-direction: column; gap: 8px; }
+
+  .detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--foam);
+    font-size: 13px;
+  }
+  .detail-row:last-child { border-bottom: none; }
+  .detail-row .label { color: var(--muted); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+  .detail-row .value { color: var(--deep); font-weight: 500; text-align: right; max-width: 60%; }
+
+  /* AMENITIES */
+  .amenities {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .amenity {
+    background: var(--foam);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 11px;
+    color: var(--deep);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+  }
+
+  /* TRANSPORT */
+  .transport-steps { display: flex; flex-direction: column; gap: 0; }
+
+  .transport-step {
+    display: flex;
+    gap: 14px;
+    position: relative;
+  }
+
+  .step-line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .step-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--ocean);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  .step-connector {
+    width: 2px;
+    flex: 1;
+    background: linear-gradient(var(--ocean), var(--muted));
+    min-height: 24px;
+    margin: 3px 0;
+    opacity: 0.3;
+  }
+
+  .step-content {
+    padding-bottom: 20px;
+    flex: 1;
+  }
+
+  .step-title { font-weight: 600; font-size: 13px; color: var(--deep); margin-bottom: 3px; }
+  .step-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* CHECKLIST */
+  .checklist { display: flex; flex-direction: column; gap: 4px; }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-size: 13px;
+    color: var(--deep);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .check-item:active { background: var(--foam); }
+
+  .check-box {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--ocean);
+    border-radius: 6px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    margin-top: 1px;
+  }
+
+  .check-item.checked .check-box {
+    background: var(--ocean);
+    border-color: var(--ocean);
+  }
+
+  .check-item.checked .check-box::after {
+    content: '✓';
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .check-item.checked .check-text {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+
+  .check-urgent .check-box { border-color: var(--coral); }
+  .check-urgent.checked .check-box { background: var(--coral); border-color: var(--coral); }
+
+  /* JURASSIC */
+  .jurassic {
+    background: linear-gradient(160deg, #0d1f0e 0%, #1a3a1b 60%, #0d2e0e 100%);
+    border-radius: 24px;
+    padding: 32px 24px;
+    margin: 36px 0 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .jurassic::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M0 30 Q15 0 30 30 Q45 60 60 30' stroke='%2322550a' fill='none' stroke-width='1' opacity='0.3'/%3E%3C/svg%3E") repeat;
+    opacity: 0.4;
+  }
+
+  .jr-gate {
+    font-size: 3.5rem;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 0 20px rgba(255, 220, 0, 0.5));
+    animation: gatePulse 3s ease infinite;
+  }
+
+  @keyframes gatePulse {
+    0%, 100% { filter: drop-shadow(0 0 10px rgba(255,220,0,0.3)); }
+    50% { filter: drop-shadow(0 0 25px rgba(255,220,0,0.8)); }
+  }
+
+  .jr-warning {
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #ffdc00;
+    margin-bottom: 8px;
+    font-weight: 700;
+    position: relative;
+  }
+
+  .jr-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: #a8d870;
+    margin-bottom: 10px;
+    position: relative;
+    line-height: 1.2;
+  }
+
+  .jr-title em { color: #ffdc00; font-style: normal; }
+
+  .jr-body {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+    position: relative;
+    margin-bottom: 16px;
+  }
+
+  .jr-body strong { color: #a8d870; }
+
+  .jr-dna {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 16px;
+    position: relative;
+  }
+
+  .dna-bar {
+    width: 4px;
+    border-radius: 2px;
+    background: #22550a;
+    animation: dnaBar 1.5s ease infinite;
+  }
+
+  @keyframes dnaBar {
+    0%, 100% { transform: scaleY(1); background: #22550a; }
+    50% { transform: scaleY(1.8); background: #a8d870; }
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 24px 16px 48px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .footer-heart { color: var(--coral); font-size: 1.2rem; }
+
+  /* ETICKET BANNER */
+  .eticket-banner {
+    background: linear-gradient(135deg, var(--coral), #c0392b);
+    color: white;
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+
+  .eticket-banner .et-icon { font-size: 1.8rem; margin-bottom: 6px; }
+  .eticket-banner h3 { font-family: 'Playfair Display', serif; font-size: 1rem; margin-bottom: 4px; }
+  .eticket-banner p { font-size: 11px; opacity: 0.85; line-height: 1.5; }
+  .eticket-banner a { color: #ffd; font-weight: 600; }
+
+  /* scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <!-- Moon scene -->
+  <div class="moon-scene">
+    <!-- Stars -->
+    <div class="stars-layer">
+      <div class="star" style="width:2px;height:2px;top:8%;left:12%;animation-duration:2.1s;animation-delay:0s;"></div>
+      <div class="star" style="width:3px;height:3px;top:12%;left:30%;animation-duration:3.2s;animation-delay:0.4s;"></div>
+      <div class="star" style="width:2px;height:2px;top:6%;left:50%;animation-duration:2.8s;animation-delay:1s;"></div>
+      <div class="star" style="width:2px;height:2px;top:18%;left:62%;animation-duration:2.3s;animation-delay:0.7s;"></div>
+      <div class="star" style="width:3px;height:3px;top:5%;left:75%;animation-duration:3.5s;animation-delay:1.5s;"></div>
+      <div class="star" style="width:1px;height:1px;top:22%;left:8%;animation-duration:2s;animation-delay:0.2s;"></div>
+      <div class="star" style="width:2px;height:2px;top:28%;left:42%;animation-duration:2.6s;animation-delay:0.9s;"></div>
+      <div class="star" style="width:1px;height:1px;top:10%;left:88%;animation-duration:3s;animation-delay:1.2s;"></div>
+      <div class="star" style="width:2px;height:2px;top:32%;left:20%;animation-duration:2.4s;animation-delay:0.5s;"></div>
+      <div class="star" style="width:3px;height:3px;top:15%;left:5%;animation-duration:3.8s;animation-delay:2s;"></div>
+      <div class="star" style="width:1px;height:1px;top:38%;left:78%;animation-duration:2.2s;animation-delay:1.8s;"></div>
+      <div class="star" style="width:2px;height:2px;top:42%;left:55%;animation-duration:2.9s;animation-delay:0.3s;"></div>
+    </div>
+
+    <!-- Moon -->
+    <div class="moon">
+      <div class="moon-glow"></div>
+      <div class="moon-body">
+        <div class="moon-crater" style="width:10px;height:10px;top:20%;left:60%;"></div>
+        <div class="moon-crater" style="width:6px;height:6px;top:55%;left:25%;"></div>
+        <div class="moon-crater" style="width:8px;height:8px;top:65%;left:60%;"></div>
+      </div>
+      <!-- Sparkles around moon -->
+      <div class="sparkle" style="top:-14px;left:50%;animation-duration:2s;animation-delay:0s;"></div>
+      <div class="sparkle" style="top:10px;left:-16px;animation-duration:2.4s;animation-delay:0.5s;"></div>
+      <div class="sparkle" style="top:-10px;left:80%;animation-duration:1.8s;animation-delay:1s;"></div>
+      <div class="sparkle" style="top:60px;left:-12px;animation-duration:2.2s;animation-delay:0.3s;"></div>
+      <div class="sparkle" style="top:70px;left:85%;animation-duration:2.6s;animation-delay:0.8s;"></div>
+      <div class="sparkle" style="top:30px;left:105%;animation-duration:2s;animation-delay:1.3s;"></div>
+      <div class="sparkle" style="top:-20px;left:20%;animation-duration:2.8s;animation-delay:1.7s;"></div>
+    </div>
+
+    <!-- Moonpath reflection on water -->
+    <div class="moon-path"></div>
+  </div>
+
+  <!-- Particles -->
+  <div class="particle" style="width:8px;height:8px;left:10%;animation-duration:12s;animation-delay:0s"></div>
+  <div class="particle" style="width:5px;height:5px;left:25%;animation-duration:15s;animation-delay:2s"></div>
+  <div class="particle" style="width:10px;height:10px;left:70%;animation-duration:10s;animation-delay:4s"></div>
+  <div class="particle" style="width:6px;height:6px;left:85%;animation-duration:13s;animation-delay:1s"></div>
+  <div class="particle" style="width:4px;height:4px;left:50%;animation-duration:11s;animation-delay:3s"></div>
+
+  <div class="waves">
+    <div class="wave wave1"></div>
+    <div class="wave wave2"></div>
+  </div>
+
+  <div class="heart-icon">🐚</div>
+  <div class="hero-tag">Honeymoon Itinerary</div>
+  <h1><em>Liz & Carson</em><br>Maschmeier</h1>
+  <div class="hero-sub">Punta Cana, Dominican Republic</div>
+  <div class="shells-row" style="margin-top:18px;margin-bottom:4px;">
+    <span class="shell-deco" style="opacity:0.55;font-size:0.9rem;">🐚</span>
+    <span class="shell-deco" style="opacity:0.45;font-size:0.75rem;">🦀</span>
+    <span class="shell-deco" style="opacity:0.55;font-size:0.9rem;">🐚</span>
+    <span class="shell-deco" style="opacity:0.45;font-size:0.75rem;">⭐</span>
+    <span class="shell-deco" style="opacity:0.55;font-size:0.9rem;">🐚</span>
+  </div>
+  <div class="hero-dates">
+    <div class="date-pill">✈️ May 2, 2026</div>
+    <div class="date-pill">🏨 5 Nights</div>
+    <div class="date-pill">🌴 May 7, 2026</div>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<div class="countdown-wrap" id="countdown">
+  <div class="countdown-title">✦ countdown to paradise ✦</div>
+  <div class="countdown-tiles" id="countdown-tiles">
+    <div class="cd-tile">
+      <div class="cd-num-wrap"><div class="cd-num" id="cd-days">--</div></div>
+      <div class="cd-label">days</div>
+    </div>
+    <div class="cd-sep">:</div>
+    <div class="cd-tile">
+      <div class="cd-num-wrap"><div class="cd-num" id="cd-hrs">--</div></div>
+      <div class="cd-label">hours</div>
+    </div>
+    <div class="cd-sep">:</div>
+    <div class="cd-tile">
+      <div class="cd-num-wrap"><div class="cd-num" id="cd-mins">--</div></div>
+      <div class="cd-label">mins</div>
+    </div>
+    <div class="cd-sep">:</div>
+    <div class="cd-tile">
+      <div class="cd-num-wrap"><div class="cd-num" id="cd-secs">--</div></div>
+      <div class="cd-label">secs</div>
+    </div>
+  </div>
+  <div class="countdown-sub" id="countdown-sub">until wheels up from Orlando ✈️</div>
+</div>
+
+<div class="content">
+
+  <!-- FLIGHTS -->
+  <div class="reveal">
+  <div class="section-label">
+    <div class="icon icon-ocean">✈️</div>
+    <h2>Flights</h2>
+  </div>
+
+  <div class="confirm-banner">
+    <div>
+      <div class="confirm-label">Airline Confirmation</div>
+      <div class="confirm-code">HVLPMZ</div>
+    </div>
+    <div style="text-align:right">
+      <div class="confirm-label">Carrier</div>
+      <div style="font-size:1.1rem;font-weight:700;margin-top:2px;">JetBlue</div>
+    </div>
+  </div>
+
+  <!-- OUTBOUND -->
+  <div class="card" style="position:relative;">
+    <span class="corner-shell-left">🐚</span>
+    <span class="corner-shell-right">🐚</span>
+    <div class="flight-header">
+      <span class="flight-badge">Outbound</span>
+      <span class="flight-num">Flight 1809 · Class V</span>
+    </div>
+    <div class="flight-route">
+      <div class="airport">
+        <div class="airport-code">MCO</div>
+        <div class="airport-name">Orlando, FL</div>
+      </div>
+      <div class="flight-arrow">
+        <div class="flight-line"></div>
+        <div class="flight-duration">Nonstop · ~2h 46m</div>
+      </div>
+      <div class="airport">
+        <div class="airport-code">PUJ</div>
+        <div class="airport-name">Punta Cana, DR</div>
+      </div>
+    </div>
+    <div class="flight-times">
+      <div class="time-block">
+        <div class="time">12:50 PM</div>
+        <div class="date">Sat, May 2</div>
+      </div>
+      <div class="time-block">
+        <div class="time">3:36 PM</div>
+        <div class="date">Sat, May 2</div>
+      </div>
+    </div>
+    <div class="flight-meta">
+      <div class="meta-pill">🪑 Seats <strong>21E & 21F</strong></div>
+      <div class="meta-pill">📋 Coach Blue</div>
+    </div>
+  </div>
+
+  <!-- RETURN -->
+  <div class="card coral">
+    <div class="flight-header">
+      <span class="flight-badge return">Return</span>
+      <span class="flight-num">Flight 1778 · Class P</span>
+    </div>
+    <div class="flight-route">
+      <div class="airport">
+        <div class="airport-code">PUJ</div>
+        <div class="airport-name">Punta Cana, DR</div>
+      </div>
+      <div class="flight-arrow">
+        <div class="flight-line" style="background: linear-gradient(90deg, var(--coral), var(--ocean));"></div>
+        <div class="flight-duration">Nonstop · ~3h 7m</div>
+      </div>
+      <div class="airport">
+        <div class="airport-code">MCO</div>
+        <div class="airport-name">Orlando, FL</div>
+      </div>
+    </div>
+    <div class="flight-times">
+      <div class="time-block">
+        <div class="time">4:45 PM</div>
+        <div class="date">Thu, May 7</div>
+      </div>
+      <div class="time-block">
+        <div class="time">7:52 PM</div>
+        <div class="date">Thu, May 7</div>
+      </div>
+    </div>
+    <div class="flight-meta">
+      <div class="meta-pill">🪑 Seats <strong>15A & 15B</strong></div>
+      <div class="meta-pill">📋 Coach Blue</div>
+    </div>
+  </div>
+  </div>
+
+  <!-- HOTEL -->
+  <div class="reveal">
+  <div class="shells-divider"><div class="line"></div><span class="shell-center">🐚</span><span class="shell-center" style="font-size:0.75rem;opacity:0.3;">🌊</span><span class="shell-center">🐚</span><div class="line"></div></div>
+  <div class="section-label">
+    <div class="icon icon-gold">🏨</div>
+    <h2>Hotel</h2>
+  </div>
+
+  <div class="card gold">
+    <div class="hotel-img-placeholder">🌊</div>
+    <div class="hotel-tag">Adults Only · All-Inclusive</div>
+    <div class="hotel-name">Live Aqua Beach Resort<br>Punta Cana</div>
+    <div style="margin: 6px 0 14px;">
+      <a href="https://www.liveaqua.com/en/live-aqua-beach-resort-punta-cana" target="_blank" style="font-size:12px;color:var(--ocean);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:4px;">
+        🌐 Visit Hotel Website ↗
+      </a>
+    </div>
+
+    <div class="hotel-details" style="margin-top: 16px;">
+      <div class="detail-row">
+        <div class="label">Room</div>
+        <div class="value">Fuego Suite<br>Ocean View 🔥</div>
+      </div>
+      <div class="detail-row">
+        <div class="label">Check-in</div>
+        <div class="value">Saturday, May 2</div>
+      </div>
+      <div class="detail-row">
+        <div class="label">Check-out</div>
+        <div class="value">Thursday, May 7</div>
+      </div>
+      <div class="detail-row">
+        <div class="label">Confirmation</div>
+        <div class="value" style="font-weight:700; color: var(--ocean);">R009724241</div>
+      </div>
+      <div class="detail-row">
+        <div class="label">Special Note</div>
+        <div class="value">💕 Honeymoon · King Bed</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 16px; font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px;">Included</div>
+    <div class="amenities">
+      <div class="amenity">🍽️ All Meals</div>
+      <div class="amenity">🍹 Open Bar</div>
+      <div class="amenity">🛎️ 24hr Room Svc</div>
+      <div class="amenity">🏋️ Gym Access</div>
+      <div class="amenity">📶 WiFi</div>
+      <div class="amenity">🅿️ Parking</div>
+    </div>
+  </div>
+  </div>
+
+  <!-- GROUND TRANSPORT -->
+  <div class="reveal">
+  <div class="shells-divider"><div class="line"></div><span class="shell-center">🦀</span><span class="shell-center" style="font-size:0.75rem;opacity:0.3;">⭐</span><span class="shell-center">🦀</span><div class="line"></div></div>
+  <div class="section-label">
+    <div class="icon icon-deep">🚌</div>
+    <h2>Getting There</h2>
+  </div>
+
+  <div class="card">
+    <div style="font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px;">Amstar Shared Transfer</div>
+    <div class="transport-steps">
+      <div class="transport-step">
+        <div class="step-line">
+          <div class="step-dot">🛬</div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-title">After Landing at PUJ</div>
+          <div class="step-desc">After collecting your luggage and clearing Customs, follow the signs to exit the terminal. <strong>Do not engage with airport greeters inside the terminal</strong>, even if they claim to be with Amstar®.<br><br>You will find Amstar Representatives in <strong>bright blue shirts</strong> with the Amstar logo outside the terminal holding signs. They will check you in and guide you to your transfer vehicle. If you cannot locate an Amstar representative, call the Amstar office immediately.</div>
+        </div>
+      </div>
+      <div class="transport-step">
+        <div class="step-line">
+          <div class="step-dot">📋</div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step-content">
+          <div class="step-title">Day After Arrival</div>
+          <div class="step-desc">Visit the Amstar rep at the hotel to <strong>reconfirm return transfer</strong> and get your pick-up time.</div>
+        </div>
+      </div>
+      <div class="transport-step">
+        <div class="step-line">
+          <div class="step-dot">✈️</div>
+        </div>
+        <div class="step-content">
+          <div class="step-title">Departure Day (May 7)</div>
+          <div class="step-desc">Be at your assigned pick-up location <strong>15 min early</strong>.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Amstar Contact Block -->
+    <div style="margin-top:16px;border-top:1px solid var(--foam);padding-top:16px;">
+      <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">Amstar Contact</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <a href="tel:18008953000" style="display:flex;align-items:center;gap:10px;text-decoration:none;background:var(--foam);border-radius:10px;padding:10px 12px;">
+          <span style="font-size:1.1rem;">📞</span>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--deep);">+1-(800)-895-3000</div>
+            <div style="font-size:10px;color:var(--muted);">Listen to prompt &amp; select your destination</div>
+          </div>
+        </a>
+        <a href="tel:18092216626" style="display:flex;align-items:center;gap:10px;text-decoration:none;background:var(--foam);border-radius:10px;padding:10px 12px;">
+          <span style="font-size:1.1rem;">📞</span>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--deep);">+1-(809)-221-6626</div>
+            <div style="font-size:10px;color:var(--muted);">Select option 1 for Customer Service</div>
+          </div>
+        </a>
+        <div style="display:flex;align-items:center;gap:10px;background:var(--foam);border-radius:10px;padding:10px 12px;">
+          <span style="font-size:1.1rem;">🕐</span>
+          <div style="font-size:12px;color:var(--deep);">Office hours: <strong>daily 8:30 am – 6:00 pm</strong> local time</div>
+        </div>
+        <a href="tel:18299042330" style="display:flex;align-items:center;gap:10px;text-decoration:none;background:#fff0ee;border:1px solid #f5c4bc;border-radius:10px;padding:10px 12px;">
+          <span style="font-size:1.1rem;">🚨</span>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--coral);">+1-(829)-904-2330</div>
+            <div style="font-size:10px;color:var(--coral);font-weight:600;">After-hours EMERGENCIES ONLY</div>
+            <div style="font-size:10px;color:var(--muted);margin-top:2px;">Do NOT call to confirm transfer or pick-up time</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- E-TICKET REMINDER -->
+  <div class="reveal">
+  <div class="eticket-banner">
+    <div class="et-icon">📱</div>
+    <h3>Dominican Republic E-Ticket Required</h3>
+    <p>Complete the mandatory electronic entry form <strong>72–48 hours before arrival</strong>.<br>
+    <a href="https://eticket.migracion.gob.do" target="_blank">eticket.migracion.gob.do</a></p>
+  </div>
+  </div>
+
+  <!-- PRE-TRIP CHECKLIST -->
+  <div class="reveal">
+  <div class="shells-divider"><div class="line"></div><span class="shell-center">🐚</span><span class="shell-center" style="font-size:0.8rem;opacity:0.3;">🌺</span><span class="shell-center">🐚</span><div class="line"></div></div>
+  <div class="section-label">
+    <div class="icon icon-coral">📋</div>
+    <h2>Pre-Trip Checklist</h2>
+  </div>
+
+  <div class="card coral">
+    <div class="checklist" id="checklist">
+      <div class="check-item check-urgent" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <span class="check-text">Complete DR E-Ticket (72-48 hrs before)</span>
+      </div>
+      <div class="check-item check-urgent" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <span class="check-text">Print or save travel documents</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <span class="check-text">Check in online 24 hrs before (JetBlue)</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <span class="check-text">Arrive MCO 3 hours early (9:50 AM latest)</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <span class="check-text">Confirm both passports valid & packed</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <span class="check-text">Notify Amstar of arrival flight (if changed)</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <span class="check-text">Reconfirm return transfer with Amstar at hotel</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <span class="check-text">Sunscreen, bug spray, tropical essentials 🌞</span>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- CONTACTS -->
+  <div class="reveal">
+  <div class="shells-divider"><div class="line"></div><span class="shell-center">🐚</span><span class="shell-center" style="font-size:0.8rem;opacity:0.3;">📞</span><span class="shell-center">🐚</span><div class="line"></div></div>
+  <div class="section-label">
+    <div class="icon icon-deep">📞</div>
+    <h2>Need Help?</h2>
+  </div>
+
+  <!-- Travel Agent Card -->
+  <div class="card" style="margin-bottom:12px;">
+    <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:14px;">Your Travel Agent</div>
+    <div style="display:flex;align-items:flex-start;gap:14px;">
+      <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#1a6ea8,#2a9fd6);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;">💙</div>
+      <div style="flex:1;">
+        <div style="font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--deep);margin-bottom:2px;">Catherina Eberhart</div>
+        <div style="font-size:12px;font-weight:600;color:#1a6ea8;margin-bottom:10px;">Honeymoons, Inc.</div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          <a href="tel:8888111888" style="display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--deep);font-size:12px;">
+            <span style="width:24px;height:24px;border-radius:6px;background:var(--foam);display:flex;align-items:center;justify-content:center;font-size:11px;">📞</span>
+            <span>(Toll Free) 888-811-1888 x226</span>
+          </a>
+          <a href="tel:6788944070" style="display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--deep);font-size:12px;">
+            <span style="width:24px;height:24px;border-radius:6px;background:var(--foam);display:flex;align-items:center;justify-content:center;font-size:11px;">📱</span>
+            <span>(Direct) 678-894-4070</span>
+          </a>
+          <a href="mailto:catherina@honeymoonsinc.com" style="display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ocean);font-size:12px;">
+            <span style="width:24px;height:24px;border-radius:6px;background:var(--foam);display:flex;align-items:center;justify-content:center;font-size:11px;">✉️</span>
+            <span>catherina@honeymoonsinc.com</span>
+          </a>
+          <a href="https://www.honeymoonsinc.com" target="_blank" style="display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ocean);font-size:12px;">
+            <span style="width:24px;height:24px;border-radius:6px;background:var(--foam);display:flex;align-items:center;justify-content:center;font-size:11px;">🌐</span>
+            <span>www.honeymoonsinc.com</span>
+          </a>
+        </div>
+        <div style="margin-top:10px;padding:8px 10px;background:var(--foam);border-radius:8px;font-size:11px;color:var(--muted);line-height:1.6;">
+          <strong style="color:var(--deep);">Business Hours</strong><br>
+          Mon–Thurs: 9:00 am – 5:30 pm ET<br>
+          Friday: 9:00 am – 5:00 pm ET
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- During Travel Card -->
+  <div class="card coral">
+    <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:14px;">During Your Trip</div>
+    <div style="font-size:13px;color:var(--deep);margin-bottom:12px;line-height:1.5;">For day-of travel assistance or help anytime during your vacation:</div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <a href="tel:8663133684" style="display:flex;align-items:center;gap:10px;text-decoration:none;background:var(--foam);border-radius:10px;padding:10px 12px;">
+        <span style="font-size:1.2rem;">📞</span>
+        <div>
+          <div style="font-size:13px;font-weight:600;color:var(--deep);">866-313-3684</div>
+          <div style="font-size:10px;color:var(--muted);">Outside the U.S.: dial +1 first</div>
+        </div>
+      </a>
+      <a href="mailto:duringtravel@travimp.com" style="display:flex;align-items:center;gap:10px;text-decoration:none;background:var(--foam);border-radius:10px;padding:10px 12px;">
+        <span style="font-size:1.2rem;">✉️</span>
+        <div>
+          <div style="font-size:13px;font-weight:600;color:var(--ocean);">duringtravel@travimp.com</div>
+          <div style="font-size:10px;color:var(--muted);">Travel Impressions support</div>
+        </div>
+      </a>
+    </div>
+  </div>
+  </div>
+
+  <!-- JURASSIC PARK EASTER EGG -->
+  <div class="reveal">
+  <div class="jurassic">
+    <div class="jr-gate">🦕</div>
+    <div class="jr-warning">⚠ Warning ⚠</div>
+    <div class="jr-title">Welcome to <em>Jurassic</em><br>Punta Cana</div>
+    <div class="jr-body">
+      The island's security systems have been temporarily disabled — but don't worry. Unlike <strong>Dr. Hammond's park</strong>, this resort is fully equipped with unlimited piña coladas and zero velociraptor incidents.<br><br>
+      Life finds a way... to the swim-up bar. 🍹<br><br>
+      <em>"Your scientists were so preoccupied with whether or not they could book a Fuego Suite Ocean View, they didn't stop to think if they should."</em><br>
+      <span style="font-size:10px;opacity:0.5;">— Ian Malcolm, probably</span>
+    </div>
+
+    <div style="position:relative;z-index:1;background:rgba(255,220,0,0.1);border:1px solid rgba(255,220,0,0.3);border-radius:10px;padding:10px 14px;margin-top:8px;">
+      <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#ffdc00;margin-bottom:4px;">Special Honeymoon Package</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.75);">Liz, consider this your personal Isla Nublar — except with better room service and no T-Rex escapes. Have the most amazing trip! 🌴</div>
+    </div>
+
+    <div class="jr-dna">
+      <div class="dna-bar" style="height:20px;animation-delay:0s"></div>
+      <div class="dna-bar" style="height:30px;animation-delay:0.1s"></div>
+      <div class="dna-bar" style="height:25px;animation-delay:0.2s"></div>
+      <div class="dna-bar" style="height:35px;animation-delay:0.3s"></div>
+      <div class="dna-bar" style="height:20px;animation-delay:0.4s"></div>
+      <div class="dna-bar" style="height:28px;animation-delay:0.5s"></div>
+      <div class="dna-bar" style="height:22px;animation-delay:0.6s"></div>
+      <div class="dna-bar" style="height:32px;animation-delay:0.7s"></div>
+      <div class="dna-bar" style="height:18px;animation-delay:0.8s"></div>
+    </div>
+  </div>
+  </div>
+
+</div><!-- end content -->
+
+<div class="footer">
+  <div class="shells-row" style="margin-bottom:12px;margin-top:0;">
+    <span class="shell-deco">🐚</span>
+    <span class="shell-deco" style="font-size:0.85rem;">⭐</span>
+    <span class="shell-deco">🐚</span>
+    <span class="shell-deco" style="font-size:0.85rem;">🌊</span>
+    <span class="shell-deco">🐚</span>
+    <span class="shell-deco" style="font-size:0.85rem;">⭐</span>
+    <span class="shell-deco">🐚</span>
+  </div>
+  <div class="footer-heart">♥</div>
+  <div style="margin-top:6px;">Wishing you the most magical honeymoon,<br><strong>Liz & Carson!</strong></div>
+  <div style="margin-top:8px;opacity:0.5;">Travel Impressions Res# D4T633TP</div>
+</div>
+
+<script>
+  // Countdown — ticks every second
+  function updateCountdown() {
+    const target = new Date('2026-05-02T12:50:00');
+    const now = new Date();
+    const diff = target - now;
+
+    const tilesEl = document.getElementById('countdown-tiles');
+    const subEl = document.getElementById('countdown-sub');
+
+    if (diff <= 0) {
+      tilesEl.innerHTML = '<div class="countdown-gone">🌴 Bon Voyage, Liz & Carson! 🌴</div>';
+      subEl.textContent = 'Have the most incredible honeymoon!';
+      return;
+    }
+
+    const days = Math.floor(diff / (1000*60*60*24));
+    const hrs = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+    const mins = Math.floor((diff % (1000*60*60)) / (1000*60));
+    const secs = Math.floor((diff % (1000*60)) / 1000);
+
+    const pad = n => String(n).padStart(2,'0');
+
+    const setVal = (id, val) => {
+      const el = document.getElementById(id);
+      if (el && el.textContent !== val) el.textContent = val;
+    };
+
+    setVal('cd-days', pad(days));
+    setVal('cd-hrs', pad(hrs));
+    setVal('cd-mins', pad(mins));
+    setVal('cd-secs', pad(secs));
+
+    if (days === 0 && hrs === 0) {
+      subEl.textContent = '🧳 almost time — pack that sunscreen!';
+    }
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // Checklist toggle
+  function toggleCheck(el) {
+    el.classList.toggle('checked');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
